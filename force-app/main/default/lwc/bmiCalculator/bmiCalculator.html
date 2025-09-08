@@ -1,0 +1,59 @@
+<template>
+  <lightning-card title="BMI Calculator" icon-name="standard:health">
+    <div class="slds-p-around_medium">
+
+      <!-- Input Section -->
+      <div class="slds-grid slds-wrap slds-gutters">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+          <lightning-input
+            label="Weight (kg)"
+            type="number"
+            value={weight}
+            onchange={handleWeightChange}>
+          </lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+          <lightning-input
+            label="Height (cm)"
+            type="number"
+            value={height}
+            onchange={handleHeightChange}>
+          </lightning-input>
+        </div>
+      </div>
+
+      <!-- BMI Result -->
+      <div class="slds-m-top_medium result">
+        <template if:true={bmi}>
+          <p class="slds-text-heading_small">Your BMI: <strong>{bmi}</strong></p>
+          <p class="slds-text-body_regular">Category: <strong>{bmiCategory}</strong></p>
+          <lightning-button 
+            variant="brand" 
+            label="Save BMI Record" 
+            onclick={handleSave}
+            class="slds-m-top_medium">
+          </lightning-button>
+        </template>
+        <template if:false={bmi}>
+          <p class="slds-text-body_small slds-text-color_weak">Enter weight and height to calculate BMI.</p>
+        </template>
+      </div>
+
+      <!-- History Table -->
+      <template if:true={records}>
+        <div class="slds-m-top_large">
+          <lightning-datatable
+            key-field="Id"
+            data={records}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={handleRowAction}>
+          </lightning-datatable>
+        </div>
+      </template>
+      <template if:true={error}>
+        <p class="slds-text-color_error">Error loading records.</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>
